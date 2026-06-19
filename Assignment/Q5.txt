@@ -1,0 +1,13 @@
+5. What factors influence retrieval performance in a RAG system?
+
+The main factors affecting retrieval performance in a RAG system are:
+
+Factor	           Impact on Retrieval
+Chunk Size:    	   Balances context preservation and retrieval precision
+Chunk Overlap:	   Prevents context loss between chunks
+Embedding Model:	   Determines how well semantic meaning is captured
+Top-K Retrieval:	   Controls the trade-off between recall and noise
+Metadata Filtering: Narrows search to relevant document subsets
+Reranking:      	Improves the quality and ordering of retrieved results
+
+A high-performing RAG system carefully optimizes all these components. In practice, good chunking, strong embeddings, appropriate Top-K values, metadata filtering, and reranking together have a greater impact on answer quality than simply using a larger LLM.

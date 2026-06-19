@@ -1,0 +1,45 @@
+Q2 What are the limitations of a naïve RAG pipeline?
+
+A naïve Retrieval-Augmented Generation (RAG) pipeline typically consists of basic document chunking, embedding generation, vector storage, retrieval of the top-k relevant chunks, and response generation using an LLM. While this approach improves access to external knowledge, it has several limitations that can affect the accuracy, reliability, and efficiency of the system.
+
+1. Poor Retrieval Quality
+
+The effectiveness of a RAG system depends heavily on its retrieval component. In a naïve implementation, retrieval is often based solely on vector similarity. As a result, the system may retrieve chunks that are semantically similar but not actually relevant to the user's intent. Important information may be missed, leading to incomplete or incorrect answers. Retrieval quality can further degrade when dealing with ambiguous queries, domain-specific terminology, or poorly generated embeddings.
+
+2. Hallucinations
+
+Although RAG reduces hallucinations compared to standalone LLMs, it does not eliminate them. If the retrieved context is irrelevant, incomplete, or contradictory, the LLM may still generate fabricated information. Additionally, the model may combine retrieved facts with its own prior knowledge, producing responses that appear convincing but are not supported by the retrieved documents.
+
+3. Context Window Limitations
+
+Large Language Models have a finite context window. When multiple relevant chunks are retrieved, the total amount of information may exceed the model's input capacity. As a result, some useful context must be discarded, which can lead to missing information and reduced answer quality. This limitation becomes more significant when working with large documents or complex queries that require extensive background information.
+
+4. Chunking Issues
+
+The quality of chunking directly impacts retrieval performance. If chunks are too small, important contextual information may be lost, making it difficult for the model to understand the content. If chunks are too large, retrieval becomes less precise and may include irrelevant information. Poor chunk boundaries can also separate related concepts, causing the system to retrieve incomplete information and generate inaccurate responses.
+
+5. Latency Concerns
+
+A RAG pipeline involves multiple processing stages, including embedding generation, vector search, prompt construction, and LLM inference. Each stage adds to the overall response time. As document collections grow larger or queries become more complex, retrieval and processing delays can increase significantly, leading to a poor user experience in real-time applications.
+
+6. Scalability Challenges
+
+As the volume of data increases, storing and searching through millions of embeddings becomes computationally expensive. Larger vector databases require more memory, storage, and indexing resources. Maintaining fast retrieval performance at scale often requires advanced infrastructure, distributed systems, and optimized indexing techniques, which are not present in naïve implementations.
+
+7. Lack of Multi-Hop Reasoning
+
+Many real-world questions require information from multiple documents or sources. A naïve RAG system typically retrieves individual chunks independently and does not effectively connect related information across documents. Consequently, it may struggle with complex reasoning tasks that require combining multiple pieces of evidence.
+
+8. Redundant or Noisy Retrieval
+
+Top-k retrieval often returns chunks that contain duplicate or overlapping information. This redundancy wastes valuable context window space and may crowd out more useful content. In some cases, irrelevant chunks are also included, introducing noise that can confuse the LLM.
+
+9. Knowledge Freshness and Update Issues
+
+While RAG can incorporate external knowledge, keeping the vector database synchronized with frequently changing data can be challenging. New documents must be processed, embedded, and indexed before they become searchable. A naïve pipeline may not handle frequent updates efficiently, resulting in outdated information being retrieved.
+
+10. Absence of Retrieval Validation
+
+Most naïve RAG systems assume that retrieved chunks are relevant and trustworthy. They lack mechanisms such as reranking, confidence scoring, source verification, or answer validation. Consequently, low-quality retrieval can directly impact the accuracy and reliability of the final response.
+
+Conclusion

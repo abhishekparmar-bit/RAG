@@ -1,0 +1,3 @@
+4. Explain how embeddings work.
+
+Embeddings transform text into numerical vectors that capture semantic meaning. These vectors allow RAG systems to retrieve information based on meaning rather than exact keyword matches. Semantic similarity is measured using techniques such as cosine similarity, which identifies documents whose vectors are closest to the query vector. The quality of retrieval depends heavily on the chosen embedding model, as stronger models produce more meaningful vector representations and retrieve more relevant information. Consequently, selecting an appropriate embedding model is one of the most important factors in building an effective RAG system.

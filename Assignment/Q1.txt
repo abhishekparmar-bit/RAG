@@ -1,0 +1,25 @@
+1. Explain the complete lifecycle of a RAG system.
+
+A Retrieval-Augmented Generation (RAG) system enhances a Large Language Model (LLM) by allowing it to access and use external knowledge sources when generating responses. This helps produce more accurate, up-to-date, and context-aware answers.
+
+The lifecycle begins with Data Ingestion, where information is collected from various sources such as PDFs, websites, databases, APIs, and documents. The extracted content is cleaned, standardized, and prepared for processing.
+
+Next, the ingested data undergoes Chunking, where large documents are divided into smaller, meaningful segments. Chunking ensures that the information can be efficiently processed, embedded, and retrieved later. Techniques such as fixed-size chunking, semantic chunking, and overlapping chunking are commonly used.
+
+After chunking, each text segment is converted into a numerical representation through Embedding Generation. Embeddings are dense vector representations that capture the semantic meaning of text. Similar pieces of information produce similar vectors, enabling semantic search capabilities.
+
+These embeddings, along with their corresponding text and metadata, are stored in a Vector Database during the Vector Storage stage. Vector databases are optimized for similarity searches and allow the system to quickly find relevant information among millions of stored vectors.
+
+When a user submits a query, the system enters the Retrieval phase. The query is first converted into an embedding using the same embedding model. The vector database then performs a similarity search to identify the most relevant chunks of information related to the query. Advanced systems may also use hybrid search and reranking techniques to improve retrieval accuracy.
+
+The retrieved information is then used during Prompt Construction. The system combines the user's question, the retrieved context, and specific instructions into a structured prompt. This prompt provides the LLM with the necessary background information needed to answer the query accurately.
+
+Finally, in the LLM Response Generation stage, the constructed prompt is sent to the language model. The LLM analyzes both the user’s question and the retrieved context to generate a coherent, relevant, and fact-based response. Because the model relies on retrieved information rather than only its training data, the likelihood of hallucinations is reduced and the quality of responses is improved.
+
+In summary, the complete RAG workflow follows the sequence:
+
+Data Ingestion → Chunking → Embedding Generation → Vector Storage → Retrieval → Prompt Construction → LLM Response Generation
+
+This architecture enables organizations to build intelligent systems that can answer questions using current, domain-specific, and proprietary knowledge while leveraging the language understanding capabilities of modern LLMs.
+
+

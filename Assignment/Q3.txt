@@ -1,0 +1,20 @@
+Compare the following retrieval approaches:
+• Dense Retrieval
+• Sparse Retrieval (BM25)
+• Hybrid Retrieval
+
+Dense Retrieval
+Works by: Embedding-based semantic search.
+Strengths: Understands meaning, synonyms, and context.
+Weaknesses: May miss exact keywords and requires vector infrastructure.
+Best for: Conversational AI, semantic search, and knowledge assistants.
+Sparse Retrieval (BM25)
+Works by: Keyword matching using TF-IDF-based scoring.
+Strengths: Fast, simple, and excellent for exact terms.
+Weaknesses: Cannot understand semantic similarity.
+Best for: Search engines, code search, legal documents, and exact-match queries.
+Hybrid Retrieval
+Works by: Combining Dense Retrieval and BM25 results.
+Strengths: Highest retrieval quality, balancing semantics and keywords.
+Weaknesses: More complex and resource-intensive.
+Best for: Modern production-grade RAG systems and enterprise search applications.
